@@ -1,6 +1,6 @@
 deploy:
   stage: deploy
-  script: npm build
+  script: npm start
   environment: production
 
 
