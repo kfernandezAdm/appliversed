@@ -1,9 +1,8 @@
 
 heroku_deploy:
-  stage: deploy
+  stage: production
   script:
-    - gem /usr/local/bundle/bin/dpl Successfully installed dpl-1.9.6
+    - gem install dpl
     - dpl --provider=heroku --app=$appliversed-website --api-key=$https://dashboard.heroku.com/account#:~:text=%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2
-    
   only:
    - production
