@@ -2,5 +2,8 @@
 heroku_deploy:
   stage: deploy
   script:
-    - gem install dpl
+    - gem install faraday -v 1.8.0
     - dpl --provider=heroku --app=$appliversed-website --api-key=$https://dashboard.heroku.com/account#:~:text=%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2
+    
+  only:
+   - production
