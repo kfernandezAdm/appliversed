@@ -1,8 +1,3 @@
-deploy:
-  stage: deploy
-  script: npm start
-  environment: production
-
 
 heroku_deploy:
   stage: deploy
