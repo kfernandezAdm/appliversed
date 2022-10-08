@@ -1,4 +1,5 @@
 developmet:
+   image: node
    stage: test
    script:
        - npm run dev
