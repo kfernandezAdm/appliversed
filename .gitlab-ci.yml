@@ -2,6 +2,7 @@
 heroku_deploy:
   stage: deploy
   script:
+    - rvm $(travis_internal_ruby) --fuzzy do ruby -S gem install faraday -v 1.8.0
     - gem install faraday-net_http -v 2.1.0
     - apt-get update -qy
     - apt-get install -y ruby-dev
