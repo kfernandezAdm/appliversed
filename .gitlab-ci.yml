@@ -1,5 +1,4 @@
 development:
-   image: node
    stage: test
    script:
     - gem install faraday -v 1.8.0
