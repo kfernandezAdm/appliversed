@@ -1,7 +1,7 @@
 const path = require('path');
 
 const express = require('express');
-//const morganD = require('morgan-debug');
+const morganD = require('morgan-debug');
 const debug = require('debug')('c:i:');
 
 
