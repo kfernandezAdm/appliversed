@@ -1,12 +1,9 @@
 
+
 heroku_deploy:
-  stage: deploy
+  stage: production
   script:
-    - rvm $(travis_internal_ruby) --fuzzy do ruby -S gem install faraday -v 1.8.0
-    - gem install faraday-net_http -v 2.1.0
-    - apt-get update -qy
-    - apt-get install -y ruby-dev
     - gem install dpl
-    - dpl --provider=heroku --app=appliversed-website --api-key=https://dashboard.heroku.com/account#:~:text=%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2%E2%80%A2
+    - dpl --provider=heroku --app=$HEROKU_APP_NAME --api-key=$HEROKU_PRODUCTION_KEY
   only:
    - production
