@@ -1,7 +1,6 @@
 const path = require('path');
 
 const express = require('express');
-const morganD = require('morgan-debug');
 const debug = require('debug')('c:i:');
 
 
@@ -12,7 +11,7 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 app.set('view engine', 'html');
 
-app.use(morganD('db:request', 'dev'));
+
 
 const routers = require('./routers');
 
