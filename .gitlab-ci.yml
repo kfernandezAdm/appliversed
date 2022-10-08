@@ -1,6 +1,6 @@
 developmet:
    image: node
-   stage: staging
+   stage: test
    script:
        - npm run dev
    only: 
