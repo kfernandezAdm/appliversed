@@ -93,7 +93,6 @@ footer.main_footer li {
   font-weight: 600;
   font-size: 20px;
   /* identical to box height */
-
   color: #ffffff;
 }
 
@@ -121,12 +120,18 @@ header.main_nav ul li {
 
 .banner {
   width: 100%;
-  height: 100vh;
   background: linear-gradient(135deg, #a1d683 50%, #e5d617 99%);
   display: flex;
   flex-flow: column-reverse;
   justify-content: flex-end;
   align-items: center;
+}
+
+.img_banner {
+  margin: 25px;
+  width: 70%;
+  max-width: 600px;
+  height: auto;
 }
 
 .b-body {
@@ -186,6 +191,7 @@ header.main_nav ul li {
 
 #offers .card {
   width: 88%;
+  max-width: 350px;
   margin: 55px auto;
 }
 
@@ -206,4 +212,63 @@ header.main_nav ul li {
 
 .card_main p {
   margin: 12px 0;
+}
+
+@media screen and (min-width: 760px) {
+  body {
+    max-width: 1640px;
+    margin: 0 auto;
+  }
+  header.main_nav {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    padding: 30px;
+  }
+
+  header.main_nav ul {
+    display: flex;
+    flex-flow: row;
+  }
+
+  .banner {
+    border-radius: 3px;
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+  }
+
+  .b-body,
+  .img_banner {
+    margin: 25px;
+  }
+
+  .img_banner {
+    width: 50vw;
+  }
+
+  #about {
+    width: 800px;
+    margin: 85px auto;
+  }
+  #offers {
+    margin: 50px 0;
+  }
+
+  #offers ul {
+    list-style: none;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    margin: 25px;
+  }
+
+  .main_footer {
+    border-radius: 3px;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    align-items: center;
+    padding: 25px;
+  }
 }
