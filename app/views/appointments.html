@@ -1,3 +1,43 @@
 <%- include('./_partials/head.html') %> <%- include('./_partials/nav.html') %>
-<main>Appointment Page</main>
+<main id="consultation">
+  <h1>CONSULTATION FORM</h1>
+  <div class="outer-form">
+    <form method="POST" action="/consultoria">
+      <label for="name">
+        <p>NAME</p>
+        <input type="text" />
+      </label>
+      <label for="last name">
+        <p>LAST NAME</p>
+        <input type="text" />
+      </label>
+      <label for="phone">
+        <p>PHONE</p>
+        <input type="text" />
+      </label>
+      <label for="email">
+        <p>EMAIL</p>
+        <input type="text" />
+      </label>
+      <label class="flex-basis-100" for="service">
+        <p>SERVICE</p>
+        <select>
+          <option selected disabled>select service</option>
+          <option value="digital_marketing">Digital Marketing</option>
+          <option value="digital_brand">Digital Brand</option>
+          <option value="product_design">Product Design</option>
+          <option value="custom_landing_website">Custom Landing Website</option>
+          <option value="custom_website">Custom Website</option>
+        </select>
+      </label>
+      <label class="flex-basis-100" for="comment">
+        <p>COMMENT</p>
+        <textarea name="" id="comment"></textarea>
+      </label>
+      <div class="flex-basis-100 form-btn">
+        <button class="btn-primary">SUBMIT</button>
+      </div>
+    </form>
+  </div>
+</main>
 <%- include('./_partials/footer.html') %>
