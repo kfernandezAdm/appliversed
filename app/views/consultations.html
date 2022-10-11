@@ -2,26 +2,26 @@
 <main id="consultation">
   <h1>CONSULTATION FORM</h1>
   <div class="outer-form">
-    <form method="POST" action="/consultoria">
+    <form method="POST" action="/consultations">
       <label for="name">
         <p>NAME</p>
-        <input type="text" />
+        <input name="name" type="text" />
       </label>
       <label for="last name">
         <p>LAST NAME</p>
-        <input type="text" />
+        <input name="lastname" type="text" />
       </label>
       <label for="phone">
         <p>PHONE</p>
-        <input type="text" />
+        <input name="phone" type="text" />
       </label>
       <label for="email">
         <p>EMAIL</p>
-        <input type="text" />
+        <input name="email" type="text" />
       </label>
       <label class="flex-basis-100" for="service">
         <p>SERVICE</p>
-        <select>
+        <select name="services">
           <option selected disabled>select service</option>
           <option value="digital_marketing">Digital Marketing</option>
           <option value="digital_brand">Digital Brand</option>
@@ -32,7 +32,7 @@
       </label>
       <label class="flex-basis-100" for="comment">
         <p>COMMENT</p>
-        <textarea name="" id="comment"></textarea>
+        <textarea name="comment" id="comment"></textarea>
       </label>
       <div class="flex-basis-100 form-btn">
         <button class="btn-primary">SUBMIT</button>

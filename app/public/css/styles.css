@@ -85,7 +85,6 @@ footer.main_footer li {
   width: 170px;
   flex-flow: wrap;
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 
@@ -148,7 +147,7 @@ header.main_nav ul li {
 }
 
 .img_banner {
-  margin: 25px;
+  margin: 15px 25px;
   width: 70%;
   max-width: 600px;
   height: auto;
@@ -160,7 +159,7 @@ header.main_nav ul li {
 }
 
 .b-heading {
-  margin: 50px 10px;
+  margin: 10px;
 }
 
 .b-heading h1 {
@@ -173,7 +172,7 @@ header.main_nav ul li {
 }
 
 .banner a {
-  margin: 50px 10px;
+  margin: 25px;
 }
 
 #about {
@@ -201,6 +200,10 @@ header.main_nav ul li {
 
 #about button {
   margin-top: 25px;
+}
+
+#offers {
+  margin: 25px auto;
 }
 
 #offers h2 {
