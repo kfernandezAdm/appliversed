@@ -24,16 +24,18 @@ exports.postConsultationForm = (req, res) => {
     const msg = {
       to: req.body.email, // Change to your recipient
       from: serviceProvider(req.body.services), // Change to your verified sender
-      subject: req.body.services,
-      text: `Full Name ${req.body.name + " " + req.body.lastname}
-      Description:
-        ${req.body.comment}
+      subject: "Service Requested "+req.body.services,
+      html: `<h1>Full Name ${req.body.name + " " + req.body.lastname}</h1>
+      <p>You have a possible client</p>
+      <h2>Description:</h2>
+        <p>${req.body.comment}<p>
 
-      Contact:
-       Phone: ${req.body.phone}
-       Email: ${req.body.email}
+      <h2>Contact:</h2>
+      <div>
+       <p>Phone: ${req.body.phone}</p>
+       <p>Email: ${req.body.email}</p>
+       </div>
       `,
-      html: '<strong>and easy to do anywhere, even with Node.js</strong>',
     }
     sgMail
       .send(msg)
@@ -59,8 +61,12 @@ const serviceProvider = (services) => {
     case "custom_landing_website":
     case "custom_website":
       console.log("kevin is selected");
-      return "kevinfernandezsoftdev@gmail.com"
-  
+      return "kfernandezadm@appliversed.com"
+    case "digital_brand":
+      return "denissa@appliversed.com"
+    
+    case "digital_marketing":
+      return "yulitsa@appliversed"
     default:
       break;
   }
