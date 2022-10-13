@@ -22,10 +22,17 @@ exports.postConsultationForm = (req, res) => {
     console.log(req.body);
     
     const msg = {
-      to: serviceProvider(req.body.services), // Change to your recipient
+      to: req.body.email, // Change to your recipient
       from: serviceProvider(req.body.services), // Change to your verified sender
-      subject: 'Sending with SendGrid is Fun',
-      text: 'and easy to do anywhere, even with Node.js',
+      subject: req.body.services,
+      text: `Full Name ${req.body.name + " " + req.body.lastname}
+      Description:
+        ${req.body.comment}
+
+      Contact:
+       Phone: ${req.body.phone}
+       Email: ${req.body.email}
+      `,
       html: '<strong>and easy to do anywhere, even with Node.js</strong>',
     }
     sgMail
