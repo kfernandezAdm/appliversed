@@ -32,6 +32,66 @@ a:visited {
   text-decoration: none;
 }
 
+input,
+select,
+textarea {
+  border-radius: 3px;
+  border: none;
+  font-size: 20px;
+  font-weight: 600;
+  width: 250px;
+  height: 35px;
+  padding: 5px;
+}
+
+textarea {
+  width: 90%;
+  height: 350px;
+  min-width: 300px;
+  max-width: 600px;
+}
+
+footer.main_footer {
+  padding: 15px;
+  background-color: #009ade;
+  color: #fff;
+}
+
+footer.main_footer p {
+  text-align: center;
+  color: #fff;
+  padding: 8px;
+}
+
+footer.main_footer div {
+  padding: 18px;
+}
+
+footer.main_footer h4 {
+  text-align: center;
+}
+
+footer.main_footer ul {
+  width: 150px;
+  margin: 8px auto;
+}
+
+footer.main_footer li {
+  margin: 8px 0 8px 45px;
+}
+
+.footer_social_media {
+  margin: 0 auto;
+  width: 170px;
+  flex-flow: wrap;
+  display: flex;
+  justify-content: center;
+}
+
+.footer_social_media a {
+  margin: 8px;
+}
+
 .logo {
   width: 75px;
 }
@@ -51,7 +111,6 @@ a:visited {
   font-weight: 600;
   font-size: 20px;
   /* identical to box height */
-
   color: #ffffff;
 }
 
@@ -74,12 +133,12 @@ header.main_nav ul {
 }
 
 header.main_nav ul li {
-  margin: 5px 15px;
+  margin: 8px 15px;
 }
 
-.banner {
+.banner,
+#consultation {
   width: 100%;
-  height: 120vh;
   background: linear-gradient(135deg, #a1d683 50%, #e5d617 99%);
   display: flex;
   flex-flow: column-reverse;
@@ -87,12 +146,20 @@ header.main_nav ul li {
   align-items: center;
 }
 
+.img_banner {
+  margin: 15px 25px;
+  width: 70%;
+  max-width: 600px;
+  height: auto;
+}
+
 .b-body {
+  margin: 10px;
   height: 40vh;
 }
 
 .b-heading {
-  margin: 50px 10px;
+  margin: 10px;
 }
 
 .b-heading h1 {
@@ -105,17 +172,16 @@ header.main_nav ul li {
 }
 
 .banner a {
-  margin: 50px 10px;
+  margin: 25px;
 }
 
 #about {
   width: 100%;
-  height: 100vh;
-  margin: 155px 0;
+  margin: 50px 0;
 }
 
 #about div {
-  width: 50%;
+  width: 85%;
   height: 40%;
   display: flex;
   flex-flow: column;
@@ -124,5 +190,156 @@ header.main_nav ul li {
 }
 
 #about h2 {
+  margin-bottom: 15px;
   text-align: center;
+}
+
+#about li {
+  margin: 25px;
+}
+
+#about button {
+  margin-top: 25px;
+}
+
+#offers {
+  margin: 25px auto;
+}
+
+#offers h2 {
+  font-size: clamp(20px, 32px, 36px);
+  text-align: center;
+  margin: 15px 0;
+}
+
+#offers .card {
+  width: 88%;
+  max-width: 350px;
+  margin: 55px auto;
+}
+
+.card_header {
+  padding: 35px;
+  background: linear-gradient(135deg, #a1d683 50%, #e5d617 99%);
+  border-radius: 3px;
+}
+
+.card_header p {
+  color: #fff;
+  margin: 12px 0;
+}
+
+.card_main {
+  padding: 25px;
+}
+
+.card_main p {
+  margin: 12px 0;
+}
+
+#consultation {
+  flex-flow: column nowrap;
+  padding: 80px 0;
+}
+
+#consultation h1 {
+  margin: 10px;
+  font-size: clamp(48px, 32px, 16px);
+}
+
+.outer-form {
+  width: 100%;
+  margin: 0 auto;
+}
+
+#consultation form {
+  width: 90%;
+  min-width: 275px;
+  max-width: 850px;
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  margin: 0 auto;
+}
+
+#consultation form label {
+  margin: 15px;
+}
+
+label p {
+  color: #00269a;
+  margin: 5px;
+}
+
+.form-btn {
+  padding: 25px;
+}
+@media screen and (min-width: 760px) {
+  body {
+    max-width: 1640px;
+    margin: 0 auto;
+  }
+  header.main_nav {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    padding: 30px;
+  }
+
+  header.main_nav ul {
+    display: flex;
+    flex-flow: row;
+  }
+
+  .banner {
+    border-radius: 3px;
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+  }
+
+  .b-body,
+  .img_banner {
+    margin: 25px;
+  }
+
+  .img_banner {
+    width: 50vw;
+  }
+
+  #about {
+    width: 800px;
+    margin: 85px auto;
+  }
+  #offers {
+    margin: 50px 0;
+  }
+
+  #offers ul {
+    list-style: none;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    margin: 25px;
+  }
+
+  #consultation form {
+    flex-flow: row wrap;
+  }
+
+  .flex-basis-100 {
+    text-align: center;
+    flex-basis: 100%;
+  }
+
+  .main_footer {
+    border-radius: 3px;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-around;
+    align-items: center;
+    padding: 25px;
+  }
 }
