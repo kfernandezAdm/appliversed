@@ -2,10 +2,16 @@ const sgMail = require('@sendgrid/mail')
 sgMail.setApiKey(process.env.SENDGRID_API_KEY)
 
 exports.getConsultationsPage = (req, res) => {
-  console.log(process.env.SENDGRID_API_KEY)
+  const { service } = req.query
   try {
+   if(service) {
+    return res.render('consultations', { service }, (err, html) => {
+      if (err) console.log(err);
 
-    return res.render('consultations', {}, (err, html) => {
+      return res.status(200).send(html);
+    })
+   }
+    return res.render('consultations', { service: undefined }, (err, html) => {
       if (err) console.log(err);
 
       return res.status(200).send(html);
@@ -22,8 +28,8 @@ exports.postConsultationForm = (req, res) => {
     console.log(req.body);
     
     const msg = {
-      to: req.body.email, // Change to your recipient
-      from: serviceProvider(req.body.services), // Change to your verified sender
+      to: serviceProvider(req.body.services), // Change to your recipient
+      from: "kfernandezadm@appliversed.com", // Change to your verified sender
       subject: "Service Requested "+req.body.services,
       html: `<h1>Full Name ${req.body.name + " " + req.body.lastname}</h1>
       <p>You have a possible client</p>
@@ -61,12 +67,12 @@ const serviceProvider = (services) => {
     case "custom_landing_website":
     case "custom_website":
       console.log("kevin is selected");
-      return "kfernandezadm@appliversed.com"
+      return "kevinfernandezsoftdev@gmail.com"
     case "digital_brand":
-      return "denissa@appliversed.com"
+      return "denissa.osorio@hotmail.com"
     
     case "digital_marketing":
-      return "yulitsa@appliversed"
+      return "yulitsaosorio5@gmail.com"
     default:
       break;
   }
