@@ -5,29 +5,29 @@
     <form method="POST" action="/consultations">
       <label for="name">
         <p>NAME</p>
-        <input name="name" type="text" />
+        <input name="name" type="text" required/>
       </label>
       <label for="last name">
         <p>LAST NAME</p>
-        <input name="lastname" type="text" />
+        <input name="lastname" type="text" required/>
       </label>
       <label for="phone">
         <p>PHONE</p>
-        <input name="phone" type="text" />
+        <input name="phone" type="text" required/>
       </label>
       <label for="email">
         <p>EMAIL</p>
-        <input name="email" type="text" />
+        <input name="email" type="text" required/>
       </label>
       <label class="flex-basis-100" for="service">
         <p>SERVICE</p>
-        <select name="services">
-          <option selected disabled>select service</option>
-          <option value="digital_marketing">Digital Marketing</option>
-          <option value="digital_brand">Digital Brand</option>
-          <option value="product_design">Product Design</option>
-          <option value="custom_landing_website">Custom Landing Website</option>
-          <option value="custom_website">Custom Website</option>
+        <select name="services" required>
+          <option <%= service == undefined? "selected" : null%> disabled>select service</option>
+          <option <%= service == "digital_marketing"? "selected" : null%> value="digital_marketing">Digital Marketing</option>
+          <option <%= service == "digital_brand"? "selected" : null%> value="digital_brand">Digital Brand</option>
+          <option <%= service == "product_design"? "selected" : null%> value="product_design">Product Design</option>
+          <option <%= service == "custom_landing_website"? "selected" : null%> value="custom_landing_website">Landing Website</option>
+          <option <%= service == "custom_website"? "selected" : null%> value="custom_website">Custom Website</option>
         </select>
       </label>
       <label class="flex-basis-100" for="comment">
