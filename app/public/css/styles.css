@@ -455,6 +455,10 @@ label p {
     margin: 15px 0;
   }
 
+  #consultation {
+    margin: 100px 0;
+  }
+
   .form-container form {
     flex-flow: row wrap;
   }
