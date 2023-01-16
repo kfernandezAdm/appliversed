@@ -1,5 +1,7 @@
 <%- include('./_partials/head.html') %> <%- include('./_partials/nav.html') %>
 <main id="consultation">
+  <div class="container">
+    <div class="form-container">
   <h1>CONSULTATION FORM</h1>
   <div class="outer-form">
     <form method="POST" action="/consultations">
@@ -37,7 +39,89 @@
       <div class="flex-basis-100 form-btn">
         <button class="btn-primary">SUBMIT</button>
       </div>
+      
     </form>
+   </div>
   </div>
+  <div id="offers">
+    <h2>SERVICES THAT WE OFFER</h2>
+    <ul>
+      <li>
+        <div class="card">
+          <header class="card_header">
+            <h3>CUSTOM WEBSITE</h3>
+            <p>Web application for your business need</p>
+          </header>
+          <main class="card_main">
+            <p>Can't find a solution on the web for you business?</p>
+            <p>We can build a custom solution for your needs</p>
+          </main>
+          <footer class="card_footer">
+            <a href="/consultations?service=custom_website">
+            <button class="btn-primary">click here for consultation</button>
+          </a>
+          </footer>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="card">
+            <header class="card_header">
+              <h3>BRAND DESIGN</h3>
+              <p>Give the right image for your product or service</p>
+            </header>
+            <main class="card_main">
+              <p>Clients need to remember your business</p>
+              <p>Make it stand out from the competition</p>
+            </main>
+            <footer class="card_footer">
+              <a href="/consultations?service=brand_design">
+                <button class="btn-primary">click here for consultation</button>
+              </a>
+            </footer>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="card">
+            <header class="card_header">
+              <h3>DIGITAL MARKETING</h3>
+              <p>Open your doors to the internet world</p>
+            </header>
+            <main class="card_main">
+              <p>You need your online presence, build a reputation</p>
+              <p>Social media is the best place to promote your self</p>
+            </main>
+            <footer class="card_footer">
+              <a href="/consultations?service=digital_marketing">
+                <button class="btn-primary">click here for consultation</button>
+              </a>
+            </footer>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="card">
+            <header class="card_header">
+              <h3>LANDING WEBSITE</h3>
+              <p>Simple page for showing services or catalogue</p>
+            </header>
+            <main class="card_main">
+              <p>Only need a simple and cheap website</p>
+              <p>These are great for menus and catalogue</p>
+            </main>
+            <footer class="card_footer">
+              <a href="/consultations?service=custom_landing_website">
+                <button class="btn-primary">click here for consultation</button>
+              </a>
+            </footer>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
 </main>
 <%- include('./_partials/footer.html') %>

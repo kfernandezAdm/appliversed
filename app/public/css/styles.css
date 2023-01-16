@@ -3,10 +3,12 @@
   margin: 0;
   padding: 0;
   font-family: forma-djr-micro, sans-serif;
+  text-align: center;
 }
 
+
 h1 {
-  font-size: scale(18px, 56px, 82px);
+  font-size: clamp(18px, 56px, 82px);
   font-weight: 800;
   color: #001659;
 }
@@ -28,8 +30,12 @@ a,
 a:visited {
   font-size: 18px;
   font-weight: 400;
-  color: #404040;
+  color: #001659;
   text-decoration: none;
+}
+
+ul {
+  list-style: none;
 }
 
 input,
@@ -136,15 +142,21 @@ header.main_nav ul li {
   margin: 8px 15px;
 }
 
+.banner, #about  {
+  padding: 15px 0px 35px;
+}
+
 .banner,
-#consultation {
+.form-container  {
   width: 100%;
   background: linear-gradient(135deg, #a1d683 50%, #e5d617 99%);
   display: flex;
-  flex-flow: column-reverse;
+  flex-flow: column;
   justify-content: flex-end;
   align-items: center;
 }
+
+
 
 .img_banner {
   margin: 15px 25px;
@@ -153,18 +165,25 @@ header.main_nav ul li {
   height: auto;
 }
 
+.img_svg {
+  margin: 35px auto;
+  width: 70%;
+  max-width: 600px;
+  height: auto;
+}
+
 .b-body {
   margin: 10px;
-  height: 40vh;
+  height: auto;
 }
 
 .b-heading {
   margin: 10px;
 }
 
-.b-heading h1 {
+/* .b-heading h1 {
   font-size: 84px;
-}
+} */
 
 .b-heading h3 {
   font-size: 32px;
@@ -178,6 +197,13 @@ header.main_nav ul li {
 #about {
   width: 100%;
   margin: 50px 0;
+  display: flex;
+  justify-content: center;
+  flex-flow: column nowrap;
+}
+
+#about .g {
+  margin: 55px 15px;
 }
 
 #about div {
@@ -196,6 +222,9 @@ header.main_nav ul li {
 
 #about li {
   margin: 25px;
+  list-style: #FFFFFF;
+  color: #001659;
+
 }
 
 #about button {
@@ -203,20 +232,31 @@ header.main_nav ul li {
 }
 
 #offers {
-  margin: 25px auto;
+  width: 100%;
+  margin: 25px 0;
+}
+
+#offers ul {
+  list-style: none;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
 }
 
 #offers h2 {
   font-size: clamp(20px, 32px, 36px);
   text-align: center;
-  margin: 15px 0;
+  margin: 5px 0;
 }
 
 #offers .card {
-  width: 88%;
-  max-width: 350px;
-  margin: 55px auto;
+  max-width: 300px;
+  margin: 8px 0;
+  box-shadow: 1px 1px  15px -5px;
+  border-radius: 3px;
 }
+
 
 .card_header {
   padding: 35px;
@@ -237,14 +277,44 @@ header.main_nav ul li {
   margin: 12px 0;
 }
 
-#consultation {
-  flex-flow: column nowrap;
-  padding: 80px 0;
+.card_footer {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  padding: 5px;
 }
 
-#consultation h1 {
-  margin: 10px;
-  font-size: clamp(48px, 32px, 16px);
+.consultation {
+  width: 100%;
+  
+}
+
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-content: flex-start;
+}
+
+
+
+.form-container {
+  width: 100%;
+  max-width: 650px;
+  
+  flex-flow: column nowrap;
+  padding: 8px 0;
+  border-radius: 3px;
+  box-shadow: 1px 1px  15px -5px;
+}
+
+.form-container h1 {
+  text-align: center;
+  width: 100%;
+  margin: 5px auto;
+  font-size: clamp(1rem, 32px, 48px);
 }
 
 .outer-form {
@@ -252,20 +322,19 @@ header.main_nav ul li {
   margin: 0 auto;
 }
 
-#consultation form {
-  width: 90%;
+.form-container form {
+  width: 100%;
   min-width: 275px;
   max-width: 850px;
   display: flex;
   flex-flow: column wrap;
   justify-content: center;
   align-items: center;
-  padding: 15px;
   margin: 0 auto;
 }
 
-#consultation form label {
-  margin: 15px;
+.form-container form label {
+  margin: 8px;
 }
 
 label p {
@@ -276,6 +345,9 @@ label p {
 .form-btn {
   padding: 25px;
 }
+
+
+
 @media screen and (min-width: 760px) {
   body {
     max-width: 1640px;
@@ -295,37 +367,95 @@ label p {
 
   .banner {
     border-radius: 3px;
+    height: 80vh;
     display: flex;
     flex-flow: row;
-    justify-content: center;
+    justify-content: flex-start;
+    padding: 25px 15px;
+    text-align: left;
+  }
+
+  .b-heading {
+    text-align: left;
+    margin-left: 25px;
+    margin-bottom: 50px;
+  }
+
+  .b-body .btn-primary-a {
+    display: block;
+    margin: 0 auto;
+  }
+
+  .b-heading h3 {
+    margin-left: 20px;
   }
 
   .b-body,
-  .img_banner {
+  .img_svg {
     margin: 25px;
   }
 
-  .img_banner {
-    width: 50vw;
+  .b-body {
+    text-align: left;
+    padding-left: 50px;
+  }
+
+  .img_svg {
+    width: 25vw;
+    margin: 15px 25px;
+  }
+
+  .img_svg_solo {
+    width: 15vw;
   }
 
   #about {
-    width: 800px;
+   max-width: 1020px;
     margin: 85px auto;
-  }
-  #offers {
-    margin: 50px 0;
+    flex-flow: row wrap;
   }
 
-  #offers ul {
-    list-style: none;
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: space-between;
+  #about .img_svg {
     margin: 25px;
   }
 
-  #consultation form {
+  #about div  {
+    margin: 25px 5px;
+    width: 100%;
+    height: auto;
+    max-width: 500px;
+    
+  }
+
+  #about div p {
+    vertical-align: middle;
+  }
+
+  #offers {
+    max-width: 650px;
+  }
+
+  #offers ul {
+    max-width: 650px;
+    list-style: none;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    margin: 0;
+  }
+
+  #offers li {
+    margin: 0 8px;
+  }
+
+  .container {
+    width: 100%;
+    flex: row wrap;
+    justify-content: center;
+    margin: 15px 0;
+  }
+
+  .form-container form {
     flex-flow: row wrap;
   }
 
