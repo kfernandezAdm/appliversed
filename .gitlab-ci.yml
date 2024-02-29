@@ -3,7 +3,7 @@ development:
    script:
     - gem install faraday -v 1.10.0
     - gem install dpl
-    - dpl --provider=heroku --app=$HEROKU_APP_STAGING_NAME --api-key=$HEROKU_PRODUCTION_KEY
+    - dpl --provider=heroku --app=$HEROKU_APP_STAGING_NAME --api-key=$HEROKU_STAGING_KEY
    only: 
      - staging
 
