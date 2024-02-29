@@ -1,7 +1,7 @@
 development:
    stage: test
    script:
-    - gem install faraday -v 1.8.0
+    - gem install faraday -v 1.10.0
     - gem install dpl
     - dpl --provider=heroku --app=$HEROKU_APP_STAGING_NAME --api-key=$HEROKU_PRODUCTION_KEY
    only: 
@@ -10,7 +10,7 @@ development:
 heroku_deploy:
   stage: deploy
   script:
-    - gem install faraday -v 1.8.0
+    - gem install faraday -v 1.10.0
     - gem install dpl
     - dpl --provider=heroku --app=$HEROKU_APP_NAME --api-key=$HEROKU_PRODUCTION_KEY
   only: 
