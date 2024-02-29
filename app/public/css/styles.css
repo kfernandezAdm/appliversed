@@ -160,7 +160,7 @@ header.main_nav ul li {
 
 .img_banner {
   margin: 15px 25px;
-  width: 70%;
+  width: 40%;
   max-width: 600px;
   height: auto;
 }
@@ -173,6 +173,8 @@ header.main_nav ul li {
 }
 
 .b-body {
+  max-width: 720px;
+  width: 100%;
   margin: 10px;
   height: auto;
 }
@@ -367,10 +369,11 @@ label p {
 
   .banner {
     border-radius: 3px;
-    height: 80vh;
+    height: 460px;
     display: flex;
     flex-flow: row;
     justify-content: flex-start;
+    max-width: 85px auto;
     padding: 25px 15px;
     text-align: left;
   }
@@ -398,6 +401,10 @@ label p {
   .b-body {
     text-align: left;
     padding-left: 50px;
+  }
+
+  .logo_words {
+    width: 100%;
   }
 
   .img_svg {
