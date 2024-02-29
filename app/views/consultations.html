@@ -24,16 +24,16 @@
       <label class="flex-basis-100" for="service">
         <p>SERVICE</p>
         <select name="services" required>
-          <option <%= service == undefined? "selected" : null%> disabled>select service</option>
-          <option <%= service == "digital_marketing"? "selected" : null%> value="digital_marketing">Digital Marketing</option>
-          <option <%= service == "brand_design"? "selected" : null%> value="brand_design">Brand Design</option>
+          <option <%= service == undefined? "selected" : null%> disabled>Selecione Servicio</option>
+          <option <%= service == "data_science"? "selected" : null%> value="data_science">Digital Marketing</option>
+          <option <%= service == "training"? "selected" : null%> value="training">Educacion</option>
           <option <%= service == "product_design"? "selected" : null%> value="product_design">Product Design</option>
           <option <%= service == "custom_landing_website"? "selected" : null%> value="custom_landing_website">Landing Website</option>
           <option <%= service == "custom_website"? "selected" : null%> value="custom_website">Custom Website</option>
         </select>
       </label>
       <label class="flex-basis-100" for="comment">
-        <p>COMMENT</p>
+        <p>Resume de lo que necesitas</p>
         <textarea name="comment" id="comment"></textarea>
       </label>
       <div class="flex-basis-100 form-btn">
@@ -43,7 +43,7 @@
     </form>
    </div>
   </div>
-  <div id="offers">
+  <!-- <div id="offers">
     <h2>SERVICES THAT WE OFFER</h2>
     <ul>
       <li>
@@ -121,7 +121,7 @@
         </div>
       </li>
     </ul>
-  </div>
-</div>
+  </div> 
+</div> -->
 </main>
 <%- include('./_partials/footer.html') %>
