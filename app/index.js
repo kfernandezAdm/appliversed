@@ -4,7 +4,6 @@ const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const debug = require('debug')('c:i:');
-const helmet = require('helmet');
 const { guard } = require('./controllers/auth');
 const session = require('express-session');
 const FileStore = require('session-file-store')(session);
@@ -12,20 +11,6 @@ const sequelize = require('./models').sequelize;
 const app = express();
 require('dotenv').config();
 
-// Use Helmet to set secure HTTP headers
-app.use(helmet());
-
-// Enforce HTTPS in production
-if (process.env.NODE_ENV === 'production') {
-  app.use((req, res, next) => {
-    // For reverse proxies like Nginx
-    if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
-      next();
-    } else {
-      res.redirect(`https://${req.headers.host}${req.url}`);
-    }
-  });
-}
 
 // CORS configuration
 app.use(cors({
@@ -36,20 +21,20 @@ app.use(cors({
 
 // Session management
 let sessionStore;
-if (process.env.NODE_ENV === 'production') {
-  // Use RedisStore in production
-  const RedisStore = require('connect-redis').default;
-  const redis = require('redis');
-  const redisClient = redis.createClient({
-    url: process.env.REDIS_URL, // Ensure REDIS_URL is set in your environment variables
-  });
-  redisClient.connect().catch(console.error);
+// if (process.env.NODE_ENV === 'production') {
+//   // Use RedisStore in production
+//   const RedisStore = require('connect-redis').default;
+//   const redis = require('redis');
+//   const redisClient = redis.createClient({
+//     url: process.env.REDIS_URL, // Ensure REDIS_URL is set in your environment variables
+//   });
+//   redisClient.connect().catch(console.error);
 
-  sessionStore = new RedisStore({ client: redisClient });
-} else {
-  // Use FileStore in development
-  sessionStore = new FileStore();
-}
+//   sessionStore = new RedisStore({ client: redisClient });
+// } else {
+//   // Use FileStore in development
+//   sessionStore = new FileStore();
+// }
 
 const fileStoreOptions = {
   path: path.join(__dirname, 'sessions'), // Ensure this path exists
