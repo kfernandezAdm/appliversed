@@ -149,7 +149,7 @@ header.main_nav ul li {
 .banner,
 .form-container  {
   width: 100%;
-  background: linear-gradient(135deg, #a1d683 50%, #e5d617 99%);
+  
   display: flex;
   flex-flow: column;
   justify-content: flex-end;
@@ -348,7 +348,24 @@ label p {
   padding: 25px;
 }
 
+@keyframes gradient-animation {
+  0% {
+    background: linear-gradient(135deg, #a1d683, #e5d617 );
+}
+50% {
+  background: linear-gradient(135deg, #e5d617, #a1d683);
+}
+100% {
+  background: linear-gradient(135deg, #a1d683 30%, #e5d617 99%);
+}
+}
 
+/* Apply the animation to a specific element */
+.animated-gradient {
+  background: linear-gradient(135deg, #a1d683 30%, #e5d617 99%);
+  /* Animation */
+  animation: gradient-animation 10s linear infinite;
+}
 
 @media screen and (min-width: 760px) {
   body {

@@ -1,27 +1,54 @@
-<footer class="main_footer">
-  <div>
-    <h4>Site Data</h4>
-    <ul>
-      <li>UX v1.0</li>
-      <li>site v1.0</li>
-      <li>Next update: Pending</li>
+</div>
+<footer id="footer" class="wrapper style1-alt">
+  <div class="inner">
+    <ul class="menu">
+      <li>&copy; power by appliversed.</li>
     </ul>
   </div>
-  <div>
-    <h4>JOBS OFFERS</h4>
-    <a><p>job board</p></a>
-    <a><p>education</p></a>
-  </div>
-  <div>
-    <h4>SOCIAL MEDIA</h4>
-    <div class="footer_social_media">
-    <a href=""><img src="/img/linkedin.svg" alt=""></a>
-    <a href=""><img src="/img/instagram.svg" alt=""></a>
-    <a href=""><img src="/img/youtube.svg" alt=""></a>
-    <a href=""><img src="/img/facebook.svg" alt=""></a>
-  </div>
-  </div>
 </footer>
-<script type="text/javascript" src="/js/index.js"></script>
+
+<!-- Scripts -->
+<script src="/js/jquery.min.js"></script>
+<script src="/js/jquery.scrollex.min.js"></script>
+<script src="/js/jquery.scrolly.min.js"></script>
+<script src="/js/browser.min.js"></script>
+<script src="/js/breakpoints.min.js"></script>
+<script src="/js/util.js"></script>
+<script src="/js/main.js"></script>
+
+<!-- JavaScript -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      var burgerMenu = document.getElementById('burger-menu');
+      var sidebar = document.getElementById('sidebar');
+
+      burgerMenu.addEventListener('click', function() {
+        console.log('click');
+          burgerMenu.classList.toggle('active');
+          sidebar.classList.toggle('active');
+      });
+
+      // Close the sidebar when a navigation link is clicked
+      var navLinks = sidebar.querySelectorAll('a');
+      navLinks.forEach(function(link) {
+          link.addEventListener('click', function() {
+              burgerMenu.classList.remove('active');
+              sidebar.classList.remove('active');
+          });
+      });
+
+      // Accessibility: Toggle menu with keyboard
+      burgerMenu.addEventListener('keydown', function(event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              burgerMenu.click();
+          }
+      });
+  });
+</script>
+
+
+
+
 </body>
 </html>
