@@ -1,0 +1,53 @@
+<%- include('./_partials/head.html') %>
+<%- include('./_partials/nav.html') %>
+
+<!-- Wrapper -->
+<div id="wrapper">
+  <section id="one" class="wrapper style3 fade-up">
+    <div class="inner">
+      <h2 class="major">OFERTAS DE SERVICIOS</h2>
+      <p>Servicios cual trabajamos.</p>
+      
+      <div class="features">
+
+        <% if (products && products.length > 0) { %>
+          <% products.forEach(function(product) { %>
+            <section>
+              <h3><%= product.product.toUpperCase() %></h3>
+              <p><strong>Descripción:</strong></p>
+              <p><%= product.description %></p>
+
+              <% if (product.perks && product.perks.length > 0) { %>
+                <h3>Ventajas</h3>
+                <ul class="alt">
+                  <% product.perks.forEach(function(perk) { %>
+                    <li><%= perk %></li>
+                  <% }) %>
+                </ul>
+              <% } %>
+
+              <% if (product.includes && product.includes.length > 0) { %>
+                <h3>Incluye</h3>
+                <ul class="alt">
+                  <% product.includes.forEach(function(include) { %>
+                    <li><%= include %></li>
+                  <% }) %>
+                </ul>
+              <% } %>
+
+              <div class="stats">
+                <p><strong>Comprado:</strong> <%= product.bought %></p>
+                <p><strong>Me gusta:</strong> <%= product.liked ? product.liked : 0 %></p>
+              </div>
+            </section>
+          <% }) %>
+        <% } else { %>
+          <p>No hay productos disponibles.</p>
+        <% } %>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<%- include('./_partials/footer.html') %>

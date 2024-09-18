@@ -1,49 +1,77 @@
 <%- include('./_partials/head.html') %> <%- include('./_partials/nav.html') %>
-<main id="consultation">
-  <div class="container">
-    <div class="form-container">
-  <h1>CONSULTATION FORM</h1>
-  <div class="outer-form">
-    <form method="POST" action="/consultations">
-      <label for="name">
-        <p>NAME</p>
-        <input name="name" type="text" required/>
-      </label>
-      <label for="last name">
-        <p>LAST NAME</p>
-        <input name="lastname" type="text" required/>
-      </label>
-      <label for="phone">
-        <p>PHONE</p>
-        <input name="phone" type="text" required/>
-      </label>
-      <label for="email">
-        <p>EMAIL</p>
-        <input name="email" type="text" required/>
-      </label>
-      <label class="flex-basis-100" for="service">
-        <p>SERVICE</p>
-        <select name="services" required>
-          <option <%= service == undefined? "selected" : null%> disabled>Selecione Servicio</option>
-          <option <%= service == "data_science"? "selected" : null%> value="data_science">Analisis De Datos</option>
-          <option <%= service == "training"? "selected" : null%> value="training">Educacion</option>
-          <option <%= service == "product_design"? "selected" : null%> value="product_design">Product Design</option>
-          <option <%= service == "custom_landing_website"? "selected" : null%> value="custom_landing_website">Landing Website</option>
-          <option <%= service == "custom_website"? "selected" : null%> value="custom_website">Custom Website</option>
-        </select>
-      </label>
-      <label class="flex-basis-100" for="comment">
-        <p>Resume de lo que necesitas</p>
-        <textarea name="comment" id="comment"></textarea>
-      </label>
-      <div class="flex-basis-100 form-btn">
-        <button class="btn-primary">SUBMIT</button>
-      </div>
-      
-    </form>
-   </div>
-  </div>
-  <!-- <div id="offers">
+    <section id="consultation" class="wrapper style1 fade-up">
+      <div class="inner">
+      <div class="container">
+        <div class="form-container">
+          <h2>CONSULTATION FORM</h2>
+          <div class="outer-form">
+            <form method="POST" action="/consultations">
+
+              <div class="row gtr-uniform">
+
+                <div class="col-6 col-12-xsmall">
+                  <label for="name">
+                    <p>NAME</p>
+                  </label>
+                  <input name="name" type="text" required />
+                </div>
+                <div class="col-6 col-12-xsmall">
+                  <label for="lastname">
+                    <p>LASTNAME</p>
+                  </label>
+                  <input name="lastname" type="text" required />
+                </div>
+                <div class="col-6 col-12-xsmall">
+                  <label for="phone">
+                    <p>PHONE</p>
+                  </label>
+                  <input name="phone" type="text" required />
+                </div>
+                <div class="col-6 col-12-xsmall">
+                  <label for="email">
+                    <p>EMAIL</p>
+                  </label>
+                  <input name="email" type="text" required />
+                </div>
+                <div class="col-12">
+                <label class="flex-basis-100" for="service">
+                  <p>SERVICE</p>                </label>
+                  <select name="services" required>
+                    <option <%=service==undefined? "selected" : null%> disabled>Selecione Servicio</option>
+                    <option <%=service=="data_science" ? "selected" : null%> value="data_science">Analisis De Datos
+                    </option>
+                    <option <%=service=="training" ? "selected" : null%> value="training">Educacion</option>
+                    <option <%=service=="product_design" ? "selected" : null%> value="product_design">Product Design
+                    </option>
+                    <option <%=service=="custom_landing_website" ? "selected" : null%>
+                      value="custom_landing_website">Landing Website</option>
+                    <option <%=service=="custom_website" ? "selected" : null%> value="custom_website">Custom Website
+                    </option>
+                  </select>
+
+                </div>
+                <div class="col-12">
+                <label class="flex-basis-100" for="comment">
+                  <p>Resume de lo que necesitas</p>
+                </label>
+                  <textarea rows="10" name="comment" id="comment"></textarea>
+                </div>
+              </div>
+
+              <style>
+                .input-btn {
+                  margin: 24px auto;
+                }
+              </style>
+              <div class="col-12 input-btn">
+                <button class="btn-primary">SUBMIT</button>
+              </div>
+
+            </form>
+          </div>
+          </div>
+        </div>
+        <!-- <div id="offers">
     <h2>SERVICES THAT WE OFFER</h2>
     <ul>
       <li>
@@ -52,10 +80,10 @@
             <h3>CUSTOM WEBSITE</h3>
             <p>Web application for your business need</p>
           </header>
-          <main class="card_main">
+          <section class="card_section">
             <p>Can't find a solution on the web for you business?</p>
             <p>We can build a custom solution for your needs</p>
-          </main>
+          </section>
           <footer class="card_footer">
             <a href="/consultations?service=custom_website">
             <button class="btn-primary">click here for consultation</button>
@@ -70,10 +98,10 @@
               <h3>BRAND DESIGN</h3>
               <p>Give the right image for your product or service</p>
             </header>
-            <main class="card_main">
+            <section class="card_section">
               <p>Clients need to remember your business</p>
               <p>Make it stand out from the competition</p>
-            </main>
+            </section>
             <footer class="card_footer">
               <a href="/consultations?service=brand_design">
                 <button class="btn-primary">click here for consultation</button>
@@ -89,10 +117,10 @@
               <h3>DIGITAL MARKETING</h3>
               <p>Open your doors to the internet world</p>
             </header>
-            <main class="card_main">
+            <section class="card_section">
               <p>You need your online presence, build a reputation</p>
               <p>Social media is the best place to promote your self</p>
-            </main>
+            </section>
             <footer class="card_footer">
               <a href="/consultations?service=digital_marketing">
                 <button class="btn-primary">click here for consultation</button>
@@ -108,10 +136,10 @@
               <h3>LANDING WEBSITE</h3>
               <p>Simple page for showing services or catalogue</p>
             </header>
-            <main class="card_main">
+            <section class="card_section">
               <p>Only need a simple and cheap website</p>
               <p>These are great for menus and catalogue</p>
-            </main>
+            </section>
             <footer class="card_footer">
               <a href="/consultations?service=custom_landing_website">
                 <button class="btn-primary">click here for consultation</button>
@@ -123,5 +151,5 @@
     </ul>
   </div> 
 </div> -->
-</main>
-<%- include('./_partials/footer.html') %>
+    </section>
+    <%- include('./_partials/footer.html') %>

@@ -1,0 +1,89 @@
+.logoword {
+    width: 100%;
+    max-width: 600px;
+    min-width: 240px;
+}
+
+#burger-menu {
+    display: none;
+}
+
+/* CSS for Mobile Devices Only */
+@media screen and (max-width: 768px) {
+
+    /* Show the burger menu icon on mobile devices */
+    #burger-menu {
+        display: block;
+        position: fixed;
+        top: 15px;
+        right: 20px;
+        z-index: 100000;
+        width: 30px;
+        height: 25px;
+        cursor: pointer;
+    }
+
+    /* Style the burger menu lines */
+    #burger-menu span {
+        display: block;
+        width: 100%;
+        height: 4px;
+        background-color: #001659; /* Adjust to your preferred color */
+        margin-bottom: 5px;
+        transition: 0.3s;
+    }
+
+    #burger-menu.active span {
+        background-color: #fff;
+    }
+
+    /* Transform the burger menu into an 'X' when active */
+    #burger-menu.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    #burger-menu.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    #burger-menu.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    #sidebar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 50px auto;
+        margin: 0;
+        z-index: 1;
+        left: -100%;
+        transition: left 0.3s ease;
+    }
+
+    #sidebar.active {
+        left: 0;
+    }
+
+    #nav {
+        width: 100%;
+        background-color: #001659;
+        transform: translateY(250px);
+    }
+
+    #nav ul {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100%;
+        height: 50px !important;
+        padding: 100px auto;
+    }
+
+    #nav li, #nav a {
+        width: 88px;
+        margin: 12px auto !important;
+        padding: 0 !important;
+    }
+}
