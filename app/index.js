@@ -38,7 +38,7 @@ app.use(cors({
 let sessionStore;
 if (process.env.NODE_ENV === 'production') {
   // Use RedisStore in production
-  const RedisStore = require('connect-redis')(session);
+  const RedisStore = require('connect-redis').default;
   const redis = require('redis');
   const redisClient = redis.createClient({
     url: process.env.REDIS_URL, // Ensure REDIS_URL is set in your environment variables
