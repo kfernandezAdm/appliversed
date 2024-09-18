@@ -46,7 +46,7 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   cookie: {
-    secure: process.env.NODE_ENV === 'production',
+    secure: true,
     httpOnly: true,
     maxAge: 1000 * 60 * 60 * 24, // 1 day
   },
@@ -61,15 +61,13 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'html');
 
 // Serve static files with guard middleware
-const dashboardBuildPath = process.env.NODE_ENV === 'production'
-  ? path.join(__dirname, 'dashboard', 'build')
-  : path.join(__dirname, 'dashboard_client', 'build');
 
-app.use('/dashboard', guard, express.static(dashboardBuildPath));
+path.join(__dirname, 'dashboard_client', 'build');
+
+app.use('/dashboard', guard, express.static(path.join(__dirname, 'dashboard_client', 'build')));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Database synchronization (use migrations in production)
-if (process.env.NODE_ENV !== 'production') {
+
   sequelize.sync()
     .then(() => {
       console.log('Database & tables created!');
@@ -77,7 +75,6 @@ if (process.env.NODE_ENV !== 'production') {
     .catch((error) => {
       console.error('Database synchronization failed:', error);
     });
-}
 
 const routers = require('./routers');
 app.use('/', routers);
