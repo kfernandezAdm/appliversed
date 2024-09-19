@@ -37,7 +37,7 @@ exports.postSignIn = (req, res) => {
     }
 
     req.session.isAuthenticated = true;
-    return res.redirect('/dashboard/main');
+    return res.redirect('/dashboard');
 
   } catch (error) {
     console.error('Authentication error:', error);
