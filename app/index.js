@@ -46,10 +46,13 @@ const routers = require('./routers');
 
 
 debug(path.join(__dirname, 'public'));
+debug('Serving React from:', path.join(__dirname, 'dashboard_client', 'build'));
+
 
 
 app.use("/", routers);
 app.get('/dashboard/*', guard, (req, res) => {
+  debug('inside dashboard');
   res.sendFile(path.join(__dirname, 'dashboard_client', 'build', 'index.html'));
 });
 

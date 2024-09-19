@@ -28,10 +28,6 @@ exports.postSignIn = (req, res) => {
   try {
     const { key } = req.body;
 
-
-    console.log(key);
-    console.log(process.env.KEY);
-
     if (!key) {
       return res.status(400).render('login', { message: 'Key is required.' });
     }
@@ -67,7 +63,6 @@ exports.deleteSession = (req, res) => {
 
 
 exports.guard = (req, res, next) => {
-  console.log('Guarding');
   if (req.session.isAuthenticated) {
     next();
   } else {
