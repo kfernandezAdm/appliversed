@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 const navigation = [
   {
     title: "MAIN",
-    href: "//dashboard/main",
+    href: "/dashboard/main",
     icon: "bi bi-speedometer2",
   },
   {
