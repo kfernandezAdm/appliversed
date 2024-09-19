@@ -4,42 +4,42 @@ import { Link, useLocation } from "react-router-dom";
 const navigation = [
   {
     title: "MAIN",
-    href: "/",
+    href: "//dashboard/main",
     icon: "bi bi-speedometer2",
   },
   {
     title: "MARKETING",
-    href: "/marketing",
+    href: "/dashboard/marketing",
     icon: "bi bi-bell",
   },
   {
     title: "PERSONAL",
-    href: "/personal",
+    href: "/dashboard/personal",
     icon: "bi bi-people",
   },
   {
     title: "FINANZAS",
-    href: "/finanzas",
+    href: "/dashboard/fianzas",
     icon: "bi bi-cash-coin",
   },
   {
     title: "VENTAS",
-    href: "/ventas",
+    href: "/dashboard/ventas",
     icon: "bi bi-dollar-sign",
   },
   {
     title: "PRODUCTOS",
-    href: "/productos",
+    href: "/dashboard/productos",
     icon: "bi bi-box",
   },
   {
     title: "PROJECT MANAGEMENT",
-    href: "/proyectos",
+    href: "/dashboard/proyectos",
     icon: "bi bi-briefcase",
   },
   {
     title: "QUEJAS",
-    href: "/quejas",
+    href: "/dashboard/quejas",
     icon: "bi bi-chat-left-text",
   },
 ];

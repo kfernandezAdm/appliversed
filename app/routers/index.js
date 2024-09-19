@@ -7,7 +7,7 @@ const appointmentsRouter = require('./consultations');
 const offersRouter = require('./offers');
 
 router.use("/", homeRouter);
-router.use('/dashboard', dashboardRouter);
+router.use('/api/dashboard', dashboardRouter);
 router.use('/auth', authRouter);
 router.use('/consultations', appointmentsRouter);
 router.use('/offers', offersRouter);

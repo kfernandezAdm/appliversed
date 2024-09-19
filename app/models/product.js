@@ -18,11 +18,30 @@ module.exports = (sequelize, DataTypes) => {
     description: DataTypes.STRING,
     maxprices: DataTypes.STRING,
     minprice: DataTypes.STRING,
-    perks: DataTypes.ARRAY(DataTypes.STRING),
-    includes: DataTypes.ARRAY(DataTypes.STRING),
+    perks: {
+      type: DataTypes.TEXT,
+      get() {
+        const value = this.getDataValue('perks');
+        return value ? JSON.parse(value) : [];
+      },
+      set(value) {
+        this.setDataValue('perks', JSON.stringify(value));
+      }
+    },
+    includes: {
+      type: DataTypes.TEXT,
+      get() {
+        const value = this.getDataValue('includes');
+        return value ? JSON.parse(value) : [];
+      },
+      set(value) {
+        this.setDataValue('includes', JSON.stringify(value));
+      }
+    },
     liked: DataTypes.INTEGER,
     bought: DataTypes.INTEGER,
     createdAt: DataTypes.DATE,
+    updatedAt: DataTypes.DATE
   }, {
     sequelize,
     modelName: 'Product',
