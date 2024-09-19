@@ -34,7 +34,7 @@ const CreateProductForm = ({ onClose, refreshProducts }) => {
     console.log('Product data being sent:', productDataToSend);
   
     try {
-      const response = await axios.post('/dashboard/products', productDataToSend, {
+      const response = await axios.post('/api/dashboard/products', productDataToSend, {
         headers: {
           'Content-Type': 'application/json',
         },

@@ -73,7 +73,7 @@ export function Productos(props) {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get('/dashboard/products');
+      const response = await axios.get('/api/dashboard/products');
       setProducts(response.data.product); // Use 'product' instead of 'products'
     } catch (error) {
       console.error('Error fetching products:', error);
@@ -82,7 +82,7 @@ export function Productos(props) {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`/dashboard/products?id=${currentProduct.id}`);
+      await axios.delete(`/api/dashboard/products?id=${id}`);
       fetchProducts();
     } catch (error) {
       console.error('Error deleting product:', error);
@@ -91,7 +91,7 @@ export function Productos(props) {
 
   const handleUpdateProduct = async (updatedProduct) => {
     try {
-      await axios.put(`/dashboard/products?id=${currentProduct.id}`, updatedProduct);
+      await axios.put(`/api/dashboard/products?id=${updatedProduct.id}`, updatedProduct);
       fetchProducts();
       setShowEditModal(false);
     } catch (error) {

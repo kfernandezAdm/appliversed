@@ -1,26 +1,15 @@
 {
   "development": {
-  "username": "database-appliversed",
-    "password": "appliversed",
-    "database": "d42mur4nrf4u",
-    "host": "database-appliversed.c9qyiw264z9y.us-east-2.rds.amazonaws.com",
-    "port": 5432,
-    "dialect": "postgres"
+    "dialect": "sqlite",
+    "storage": "./development.sqlite"
   },
   "test": {
-   "username": "database-appliversed",
-    "password": "appliversed",
-    "database": "d42mur4nrf4u",
-    "host": "database-appliversed.c9qyiw264z9y.us-east-2.rds.amazonaws.com",
-    "port": 5432,
-    "dialect": "postgres"
+    "dialect": "sqlite",
+    "storage": ":memory:"
   },
- "production": {
-    "username": "database-appliversed",
-    "password": "appliversed",
-    "database": "d42mur4nrf4u",
-    "host": "database-appliversed.c9qyiw264z9y.us-east-2.rds.amazonaws.com",
-    "port": 5432,
-    "dialect": "postgres"
+  "production": {
+    "dialect": "sqlite",
+    "storage": "./production.sqlite"
+  }
 }
-}
+
