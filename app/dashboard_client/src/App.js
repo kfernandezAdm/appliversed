@@ -30,7 +30,7 @@ function App() {
       <div className="contentArea">
         <Container className="p-4" fluid>
           <Routes>
-            <Route path="/dashboard/main" element={<Main />} />
+            <Route path="/dashboard" element={<Main />} />
             <Route path="/dashboard/marketing" element={<Marketing />} />
             <Route path="/dashboard/personal" element={<Personal />} />
             <Route path="/dashboard/finanzas" element={<Finanzas />} />

@@ -3,6 +3,19 @@ const products = require('../../models').Product;
 const sells = require('../../models').Sells;
 const complaints = require('../../models').Complaints;
 
+
+exports.getDashboardPage = async (req, res) => {
+  try {
+    return res.render('dashboard', {}, (err, html) => {
+      if (err) { console.log(err) }
+      
+      return res.status(200).send(html);
+    })
+  } catch (error) {
+    
+  }
+};
+
 // crud for main
 // crud for products
 

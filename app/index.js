@@ -42,16 +42,16 @@ sequelize.sync()
 
 const routers = require('./routers');
 
+// debug(path.join(__dirname, 'public'));
+// console.log('Serving React from:', path.join(__dirname, 'dashboard_client'));
 
-
-
-debug(path.join(__dirname, 'public'));
 
 
 app.use("/", routers);
-app.get('/dashboard/*', guard, (req, res) => {
-  res.sendFile(path.join(__dirname, 'dashboard_client', 'build', 'index.html'));
-});
+// app.get('/dashboard/*', guard, (req, res) => {
+//   console.log('inside dashboard');
+//   res.sendFile(path.join(__dirname, 'dashboard_client', 'build', 'index.html'));
+// });
 
 // Handle 404 errors
 app.use((req, res, next) => {
