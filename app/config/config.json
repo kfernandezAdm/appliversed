@@ -1,15 +1,29 @@
 {
   "development": {
-    "dialect": "sqlite",
-    "storage": "./development.sqlite"
+    "username": "postgres",
+    "password": "admin",
+    "database": "appliversed",
+    "host": "172.27.0.1",
+    "port": 5432,
+    "dialect": "postgres",
+    "logging": false
   },
   "test": {
     "dialect": "sqlite",
-    "storage": ":memory:"
+    "storage": ":memory:",
+    "logging": false
   },
   "production": {
-    "dialect": "sqlite",
-    "storage": "./production.sqlite"
+    "use_env_variable": "DATABASE_URL",
+    "dialect": "postgres",
+    "protocol": "postgres",
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false
+      }
+    },
+    "logging": false
   }
 }
 

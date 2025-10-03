@@ -1,0 +1,56 @@
+<%- include('./_partials/head.html') %>
+<%- include('./_partials/nav.html') %>
+
+
+<main class="site-main">
+
+  <style>
+    section {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+
+
+    .prose {
+      margin: 35px auto;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 3px;
+      line-height: 2;
+    }
+
+        .pro1 {
+      margin: 35px auto;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 3px;
+      box-shadow: 1px 1px 3px .5px rgba(0, 0, 0, .5);
+    }
+
+  </style>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Service</p>
+      <h1 class="section-title"><%= service.name %></h1>
+
+      <article class="prose pro1">
+        <p class="lead"><%= service.description %></p>
+      </article>
+
+      <article class="prose">
+        <p class="lead"><%= service.benefits %></p>
+      </article>
+
+      <div class="btn-group" style="margin-top:1rem">
+        <a class="btn btn--primary" href="/consultations?service=<%= service.slug %>">
+          Request a consultation
+        </a>
+        <a class="btn btn--secondary" href="/services">Back to services</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('./_partials/footer.html') %>

@@ -1,0 +1,25 @@
+<%- include('./_partials/head.html') %>
+<%- include('./_partials/nav.html') %>
+
+<main class="site-main">
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">PICK A SERVICE FOR MORE DETAILS</h2>
+
+      <ul class="card-list">
+        <% for (const service of services) { %>
+          <li class="card">
+            <h3><%= service.name %></h3>
+            <% if (service.description) { %>
+              <p class="muted"><%= service.description %></p>
+            <% } %>
+            <a class="btn btn--primary" href="/consultations/services/<%= service.slug %>">More information</a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </section>
+</main>
+
+
+<%- include('./_partials/footer.html') %>

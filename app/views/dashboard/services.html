@@ -1,0 +1,203 @@
+<%- include('../_partials/head.html') %>
+<%- include('../_partials/nav.html') %>
+
+<div class="container-fluid py-3">
+  <div class="row">
+    <%- include('../_partials/dashboard-sidebar.html') %>
+<main class="col-12 col-md-9 col-lg-10 px-4">
+      <%- include('../_partials/dashboard-topbar.html') %>
+      <%- include('../_partials/dashboard-offcanvas.html') %>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Services</h2>
+        <button class="btn btn-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#createModal">New</button>
+      </div>
+
+<div class="d-flex align-items-center gap-2 mb-2">
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Bulk actions</button>
+          <ul class="dropdown-menu">
+            <li>
+              <form id="svcBulkDeleteForm" method="post" action="/api/dashboard/services/bulk-delete">
+                <input type="hidden" name="ids" id="svcBulkDeleteIds" />
+                <button class="dropdown-item" type="submit" disabled>Delete selected</button>
+              </form>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form id="svcBulkActiveTrueForm" method="post" action="/api/dashboard/services/bulk-active">
+                <input type="hidden" name="ids" id="svcBulkActiveTrueIds" />
+                <input type="hidden" name="isActive" value="true" />
+                <button class="dropdown-item" type="submit" disabled>Set active: true</button>
+              </form>
+            </li>
+            <li>
+              <form id="svcBulkActiveFalseForm" method="post" action="/api/dashboard/services/bulk-active">
+                <input type="hidden" name="ids" id="svcBulkActiveFalseIds" />
+                <input type="hidden" name="isActive" value="false" />
+                <button class="dropdown-item" type="submit" disabled>Set active: false</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+        <div class="ms-auto">
+          <% if (pagination) { %>
+            <nav>
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item <%= pagination.page===1 ? 'disabled' : '' %>">
+                  <a class="page-link" href="?page=<%= Math.max(1, pagination.page-1) %>&size=<%= pagination.size %><%= typeof pagination.active!=='undefined' && pagination.active!==''? '&active='+pagination.active : '' %>">Prev</a>
+                </li>
+                <% for (let p=1; p<=pagination.pages; p++) { %>
+                  <li class="page-item <%= p===pagination.page ? 'active' : '' %>"><a class="page-link" href="?page=<%= p %>&size=<%= pagination.size %><%= typeof pagination.active!=='undefined' && pagination.active!==''? '&active='+pagination.active : '' %>"><%= p %></a></li>
+                <% } %>
+                <li class="page-item <%= pagination.page===pagination.pages ? 'disabled' : '' %>">
+                  <a class="page-link" href="?page=<%= Math.min(pagination.pages, pagination.page+1) %>&size=<%= pagination.size %><%= typeof pagination.active!=='undefined' && pagination.active!==''? '&active='+pagination.active : '' %>">Next</a>
+                </li>
+              </ul>
+            </nav>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+<thead>
+                <tr>
+                  <th style="width:32px"><input id="svcSelectAll" class="form-check-input" type="checkbox" /></th>
+                  <th>ID</th>
+                  <th>Key</th>
+                  <th>Title</th>
+                  <th>Active</th>
+                  <th>Created</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+              <% if (rows && rows.length) { rows.forEach(function(r){ %>
+<tr>
+                  <td><input class="form-check-input svc-row-check" type="checkbox" value="<%= r.id %>"></td>
+                  <td><%= r.id %></td>
+                  <td><code><%= r.key %></code></td>
+                  <td><%= r.title %></td>
+                  <td>
+                    <span class="badge <%= r.isActive ? 'text-bg-success' : 'text-bg-secondary' %>"><%= r.isActive ? 'true' : 'false' %></span>
+                  </td>
+                  <td><%= r.createdAt ? new Date(r.createdAt).toLocaleString() : '' %></td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal-<%= r.id %>">Edit</button>
+                    <form method="post" action="/api/dashboard/services/delete" class="d-inline">
+                      <input type="hidden" name="id" value="<%= r.id %>" />
+                      <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+
+                <!-- Edit Modal -->
+                <div class="modal fade" id="editModal-<%= r.id %>" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Edit Service #<%= r.id %></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <form method="post" action="/api/dashboard/services/update">
+                        <div class="modal-body">
+                          <input type="hidden" name="id" value="<%= r.id %>" />
+                          <div class="row g-3">
+                            <div class="col-md-4">
+                              <label class="form-label">Key</label>
+                              <input class="form-control" name="key" value="<%= r.key %>" />
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label">Title</label>
+                              <input class="form-control" name="title" value="<%= r.title %>" />
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label">Active</label>
+                              <select class="form-select" name="isActive">
+                                <option <%= r.isActive ? 'selected' : '' %> value="true">true</option>
+                                <option <%= !r.isActive ? 'selected' : '' %> value="false">false</option>
+                              </select>
+                            </div>
+                            <div class="col-12">
+                              <label class="form-label">Description</label>
+                              <textarea class="form-control" name="description" rows="3"><%= r.description || '' %></textarea>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                          <button type="submit" class="btn btn-primary">Save changes</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+              <% }) } else { %>
+                <tr><td colspan="6" class="text-center">No services yet.</td></tr>
+              <% } %>
+              </tbody>
+            </table>
+          </div>
+</div>
+      </div>
+
+      <!-- Toast Container -->
+      <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1100;">
+        <div id="dashToast" class="toast text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-ok="<%= ok || '' %>">
+          <div class="d-flex">
+            <div class="toast-body" id="dashToastBody">Success</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Create Modal -->
+      <div class="modal fade" id="createModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">New Service</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="/api/dashboard/services/create">
+              <div class="modal-body">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label" for="key">Key</label>
+                    <input class="form-control" id="key" name="key" placeholder="e.g. data_science" required />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="title">Title</label>
+                    <input class="form-control" id="title" name="title" required />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="isActive">Active</label>
+                    <select class="form-select" id="isActive" name="isActive">
+                      <option value="true" selected>true</option>
+                      <option value="false">false</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Create</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<%- include('../_partials/footer.html') %>
+

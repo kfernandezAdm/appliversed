@@ -1,155 +1,89 @@
 <%- include('./_partials/head.html') %> <%- include('./_partials/nav.html') %>
-    <section id="consultation" class="wrapper style1 fade-up">
-      <div class="inner">
-      <div class="container">
-        <div class="form-container">
-          <h2>CONSULTATION FORM</h2>
-          <div class="outer-form">
-            <form method="POST" action="/consultations">
+    <main class="container">
+  <section class="form-card">
+    <h1 class="form-title">Request a Consultation</h1>
 
-              <div class="row gtr-uniform">
+    <form class="form" method="post" action="/consultations" novalidate>
 
-                <div class="col-6 col-12-xsmall">
-                  <label for="name">
-                    <p>NAME</p>
-                  </label>
-                  <input name="name" type="text" required />
-                </div>
-                <div class="col-6 col-12-xsmall">
-                  <label for="lastname">
-                    <p>LASTNAME</p>
-                  </label>
-                  <input name="lastname" type="text" required />
-                </div>
-                <div class="col-6 col-12-xsmall">
-                  <label for="phone">
-                    <p>PHONE</p>
-                  </label>
-                  <input name="phone" type="text" required />
-                </div>
-                <div class="col-6 col-12-xsmall">
-                  <label for="email">
-                    <p>EMAIL</p>
-                  </label>
-                  <input name="email" type="text" required />
-                </div>
-                <div class="col-12">
-                <label class="flex-basis-100" for="service">
-                  <p>SERVICE</p>                </label>
-                  <select name="services" required>
-                    <option <%=service==undefined? "selected" : null%> disabled>Selecione Servicio</option>
-                    <option <%=service=="data_science" ? "selected" : null%> value="data_science">Analisis De Datos
-                    </option>
-                    <option <%=service=="training" ? "selected" : null%> value="training">Educacion</option>
-                    <option <%=service=="product_design" ? "selected" : null%> value="product_design">Product Design
-                    </option>
-                    <option <%=service=="custom_landing_website" ? "selected" : null%>
-                      value="custom_landing_website">Landing Website</option>
-                    <option <%=service=="custom_website" ? "selected" : null%> value="custom_website">Custom Website
-                    </option>
-                  </select>
-
-                </div>
-                <div class="col-12">
-                <label class="flex-basis-100" for="comment">
-                  <p>Resume de lo que necesitas</p>
-                </label>
-                  <textarea rows="10" name="comment" id="comment"></textarea>
-                </div>
-              </div>
-
-              <style>
-                .input-btn {
-                  margin: 24px auto;
-                }
-              </style>
-              <div class="col-12 input-btn">
-                <button class="btn-primary">SUBMIT</button>
-              </div>
-
-            </form>
+      <div class="form-section">
+        <h2 class="form-section__title">Business information</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label">
+              Business Name
+              <input class="input" name="business_name" required
+                     placeholder="Business name/Nombre del negocio" />
+            </label>
           </div>
+          <div class="form-field">
+            <label class="form-label">
+              Website (optional)
+              <input class="input" name="website" placeholder="pagina web"
+                      />
+            </label>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label">
+              Service Interested In
+              <select class="select" name="service">
+                <% services.forEach(s => { %>
+                  <option value="<%= s.name %>" >
+                    <%= s.name %>
+                  </option>
+                <% }) %>
+              </select>
+            </label>
           </div>
         </div>
-        <!-- <div id="offers">
-    <h2>SERVICES THAT WE OFFER</h2>
-    <ul>
-      <li>
-        <div class="card">
-          <header class="card_header">
-            <h3>CUSTOM WEBSITE</h3>
-            <p>Web application for your business need</p>
-          </header>
-          <section class="card_section">
-            <p>Can't find a solution on the web for you business?</p>
-            <p>We can build a custom solution for your needs</p>
-          </section>
-          <footer class="card_footer">
-            <a href="/consultations?service=custom_website">
-            <button class="btn-primary">click here for consultation</button>
-          </a>
-          </footer>
-        </div>
-      </li>
-      <li>
-        <div>
-          <div class="card">
-            <header class="card_header">
-              <h3>BRAND DESIGN</h3>
-              <p>Give the right image for your product or service</p>
-            </header>
-            <section class="card_section">
-              <p>Clients need to remember your business</p>
-              <p>Make it stand out from the competition</p>
-            </section>
-            <footer class="card_footer">
-              <a href="/consultations?service=brand_design">
-                <button class="btn-primary">click here for consultation</button>
-              </a>
-            </footer>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-section__title">Contact</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label">
+              Full Name
+              <input class="input" name="contact_name" required/>
+            </label>
+          </div>
+          <div class="form-field">
+            <label class="form-label">
+              Email
+              <input class="input" type="email" name="email" required />
+            </label>
+          </div>
+          <div class="form-field">
+            <label class="form-label">
+              Phone
+              <input class="input" name="phone" placeholder="+1 555 123 4567" />
+            </label>
           </div>
         </div>
-      </li>
-      <li>
-        <div>
-          <div class="card">
-            <header class="card_header">
-              <h3>DIGITAL MARKETING</h3>
-              <p>Open your doors to the internet world</p>
-            </header>
-            <section class="card_section">
-              <p>You need your online presence, build a reputation</p>
-              <p>Social media is the best place to promote your self</p>
-            </section>
-            <footer class="card_footer">
-              <a href="/consultations?service=digital_marketing">
-                <button class="btn-primary">click here for consultation</button>
-              </a>
-            </footer>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-section__title">Project details</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label">
+              Preferred Date
+              <input class="input" type="date" name="preferred_date" />
+            </label>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label">
+              Details
+              <textarea class="textarea" name="details" rows="6"
+                        placeholder="Tell us about your goals, audience, and timeline."></textarea>
+            </label>
           </div>
         </div>
-      </li>
-      <li>
-        <div>
-          <div class="card">
-            <header class="card_header">
-              <h3>LANDING WEBSITE</h3>
-              <p>Simple page for showing services or catalogue</p>
-            </header>
-            <section class="card_section">
-              <p>Only need a simple and cheap website</p>
-              <p>These are great for menus and catalogue</p>
-            </section>
-            <footer class="card_footer">
-              <a href="/consultations?service=custom_landing_website">
-                <button class="btn-primary">click here for consultation</button>
-              </a>
-            </footer>
-          </div>
-        </div>
-      </li>
-    </ul>
-  </div> 
-</div> -->
-    </section>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Submit</button>
+      </div>
+    </form>
+  </section>
+</main>
     <%- include('./_partials/footer.html') %>

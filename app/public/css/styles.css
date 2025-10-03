@@ -348,6 +348,9 @@ label p {
   padding: 25px;
 }
 
+
+
+
 @keyframes gradient-animation {
   0% {
     background: linear-gradient(135deg, #a1d683, #e5d617 );

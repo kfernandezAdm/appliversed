@@ -1,0 +1,214 @@
+/* bootstrap-overrides.css
+   Purpose: Map Bootstrap tokens to your existing brand palette and add light component tweaks.
+   Fonts and sizes are preserved by your existing CSS; this file avoids changing them. */
+
+:root {
+  /* Brand palette (from existing theme) */
+  --brand-navy:   #001659;
+  --brand-blue:   #009ade;
+  --brand-green:  #a1d683;
+  --brand-yellow: #e5d617;
+  --brand-purple: #953d75;
+
+  /* Map to Bootstrap color tokens */
+  --bs-primary:   var(--brand-blue);
+  --bs-secondary: var(--brand-purple);
+  --bs-success:   var(--brand-green);
+  --bs-warning:   var(--brand-yellow);
+  --bs-dark:      var(--brand-navy);
+
+  /* Links */
+  --bs-link-color:       var(--bs-primary);
+  --bs-link-hover-color: #0078b6;
+}
+
+/* Navbar brand look on brand navy background */
+.navbar-dark.bg-brand-navy {
+  background-color: var(--brand-navy) !important;
+}
+.navbar-brand,
+.navbar-dark .navbar-nav .nav-link {
+  color: #ffffff;
+}
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .nav-link:focus,
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: var(--brand-yellow);
+}
+
+/* Buttons: align to brand primary */
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: #0078b6;
+  --bs-btn-hover-border-color: #0078b6;
+  --bs-btn-active-bg: #00679b;
+  --bs-btn-active-border-color: #00679b;
+}
+
+/* Form focus rings: brand primary */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 .25rem rgba(0, 154, 222, 0.25);
+}
+
+/* Utility helpers for brand backgrounds/text if needed */
+.text-brand-navy   { color: var(--brand-navy) !important; }
+.text-brand-blue   { color: var(--brand-blue) !important; }
+.text-brand-green  { color: var(--brand-green) !important; }
+.text-brand-yellow { color: var(--brand-yellow) !important; }
+.text-brand-purple { color: var(--brand-purple) !important; }
+
+.bg-brand-navy   { background-color: var(--brand-navy) !important; color: #fff; }
+.bg-brand-blue   { background-color: var(--brand-blue) !important; color: #fff; }
+.bg-brand-green  { background-color: var(--brand-green) !important; }
+.bg-brand-yellow { background-color: var(--brand-yellow) !important; }
+.bg-brand-purple { background-color: var(--brand-purple) !important; color: #fff; }
+
+/* Repurpose brand colors into modern section backgrounds */
+#intro.wrapper.style1 {
+  background-image: linear-gradient(135deg, var(--brand-navy), var(--brand-blue)) !important;
+  color: #fff;
+}
+#intro .inner p, #intro .inner strong, #intro .inner h1 { color: #fff; }
+
+/* Make the features section clean and light */
+.wrapper.style3 { background-color: #f8f9fa !important; }
+
+/* Footer on brand navy */
+.wrapper.style1-alt { background-color: var(--brand-navy) !important; }
+#footer .menu li { color: var(--brand-blue) !important; }
+
+/* Improve logo contrast on dark backgrounds (navbar + hero) */
+.navbar .navbar-brand img { filter: brightness(0) invert(1); }
+#intro .logoword { filter: brightness(0) invert(1); }
+
+/* Dashboard sidebar tweaks */
+.dash-sidebar .nav-link {
+  border-radius: .375rem;
+}
+.dash-sidebar .nav-link:hover,
+.dash-sidebar .nav-link:focus {
+  background-color: rgba(255,255,255,.15);
+}
+
+/* Dashboard topbar */
+.dash-topbar {
+  background: var(--brand-navy);
+  color: #fff;
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+}
+.dash-topbar .form-control {
+  background-color: rgba(255,255,255,.15);
+  color: #fff;
+  border: none;
+}
+.dash-topbar .form-control::placeholder { color: rgba(255,255,255,.75); }
+.dash-topbar .btn-outline-light { --bs-btn-color: #fff; --bs-btn-border-color: rgba(255,255,255,.4); --bs-btn-hover-bg: rgba(255,255,255,.15); }
+
+/* Card-like look for feature/offer items without changing markup too much */
+.card-feature {
+  background: #ffffff;
+  border-radius: .75rem;
+  padding: 2rem;
+  border: none;
+  box-shadow: 0 .25rem .75rem rgba(0,0,0,.08);
+  text-align: center;
+}
+.card-feature .icon { position: static !important; left: auto !important; top: auto !important; margin-bottom: 1rem; opacity: 1; transform: none; }
+.card-feature h3 { margin-top: .5rem; }
+
+/* === Public Consultations page overrides (scoped) === */
+#consultation.wrapper.style1 {
+  background-image: none !important;
+  background-color: #fff !important;
+}
+
+/* If the gradient is applied via ::before overlay, hide it as well (safe no-op otherwise) */
+#consultation.wrapper.style1::before {
+  display: none !important;
+}
+
+#consultation .form-container {
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Optional: subtle card styling */
+#consultation .card {
+  background-color: #fff;
+  border: 1px solid rgba(0,0,0,.04);
+  box-shadow: 0 10px 30px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+  border-radius: .75rem;
+}
+
+/* Labels smaller and tighter */
+#consultation label.form-label {
+  font-size: .95rem;
+  margin-bottom: .35rem;
+  line-height: 1.25;
+}
+
+/* Controls smaller and consistent */
+#consultation .form-control,
+#consultation .form-select,
+#consultation textarea {
+  font-size: .95rem;
+  padding: .5rem .75rem;
+  height: auto;
+  min-height: 2.5rem;
+  border-width: 2px;
+  background-color: #fff;
+}
+
+/* Textarea min height */
+#consultation textarea {
+  min-height: 7rem;
+}
+
+/* Tooltip "dialog cloud" using Bootstrap 5 tooltip CSS custom properties */
+.tip-cloud {
+  --bs-tooltip-bg: #fff;
+  --bs-tooltip-color: var(--brand-navy, #0D1B2A);
+  --bs-tooltip-opacity: 1;
+}
+
+.tip-cloud .tooltip-inner {
+  border: 1px solid rgba(0,154,222,.35);
+  border-radius: .75rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+  padding: .5rem .75rem;
+}
+
+/* White arrow to match the tooltip background */
+.tip-cloud.bs-tooltip-top .tooltip-arrow::before { border-top-color: #fff; }
+.tip-cloud.bs-tooltip-bottom .tooltip-arrow::before { border-bottom-color: #fff; }
+.tip-cloud.bs-tooltip-start .tooltip-arrow::before { border-left-color: #fff; }
+.tip-cloud.bs-tooltip-end .tooltip-arrow::before { border-right-color: #fff; }
+
+/* Style for the "?" icon */
+#consultation .tip-icon {
+  color: var(--brand-blue, #009ADE);
+  cursor: help;
+  font-size: .95em;
+  margin-left: .5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+#consultation .tip-icon:focus {
+  outline: 2px solid rgba(0,154,222,.5);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* .dash-sidebar .d-flex{
+  background-color: #fff !important;
+  box-shadow: 1px 1px 5px .5px #000 !important;
+  color: #001659 !important;
+} */
+

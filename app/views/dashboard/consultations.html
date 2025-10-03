@@ -1,0 +1,241 @@
+<%- include('../_partials/head.html') %>
+<%- include('../_partials/nav.html') %>
+
+<div class="container-fluid py-3">
+  <div class="row">
+    <%- include('../_partials/dashboard-sidebar.html') %>
+<main class="col-12 col-md-9 col-lg-10 px-4">
+      <%- include('../_partials/dashboard-topbar.html') %>
+      <%- include('../_partials/dashboard-offcanvas.html') %>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Consultations</h2>
+        <button class="btn btn-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#createModal">New</button>
+      </div>
+
+<div class="d-flex align-items-center gap-2 mb-2">
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Bulk actions</button>
+          <ul class="dropdown-menu">
+            <li>
+              <form id="bulkDeleteForm" method="post" action="/api/dashboard/consultations/bulk-delete">
+                <input type="hidden" name="ids" id="bulkDeleteIds" />
+                <button class="dropdown-item" type="submit" disabled>Delete selected</button>
+              </form>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form id="bulkStatusNewForm" method="post" action="/api/dashboard/consultations/bulk-status">
+                <input type="hidden" name="ids" id="bulkStatusNewIds" />
+                <input type="hidden" name="status" value="new" />
+                <button class="dropdown-item" type="submit" disabled>Set status: New</button>
+              </form>
+            </li>
+            <li>
+              <form id="bulkStatusProgForm" method="post" action="/api/dashboard/consultations/bulk-status">
+                <input type="hidden" name="ids" id="bulkStatusProgIds" />
+                <input type="hidden" name="status" value="in_progress" />
+                <button class="dropdown-item" type="submit" disabled>Set status: In Progress</button>
+              </form>
+            </li>
+            <li>
+              <form id="bulkStatusDoneForm" method="post" action="/api/dashboard/consultations/bulk-status">
+                <input type="hidden" name="ids" id="bulkStatusDoneIds" />
+                <input type="hidden" name="status" value="done" />
+                <button class="dropdown-item" type="submit" disabled>Set status: Done</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+        <div class="ms-auto">
+          <% if (pagination) { %>
+            <nav>
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item <%= pagination.page===1 ? 'disabled' : '' %>">
+                  <a class="page-link" href="?page=<%= Math.max(1, pagination.page-1) %>&size=<%= pagination.size %><%= pagination.status? '&status='+pagination.status : '' %>">Prev</a>
+                </li>
+                <% for (let p=1; p<=pagination.pages; p++) { %>
+                  <li class="page-item <%= p===pagination.page ? 'active' : '' %>"><a class="page-link" href="?page=<%= p %>&size=<%= pagination.size %><%= pagination.status? '&status='+pagination.status : '' %>"><%= p %></a></li>
+                <% } %>
+                <li class="page-item <%= pagination.page===pagination.pages ? 'disabled' : '' %>">
+                  <a class="page-link" href="?page=<%= Math.min(pagination.pages, pagination.page+1) %>&size=<%= pagination.size %><%= pagination.status? '&status='+pagination.status : '' %>">Next</a>
+                </li>
+              </ul>
+            </nav>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+<thead>
+                <tr>
+                  <th style="width:32px"><input id="selectAll" class="form-check-input" type="checkbox" /></th>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Contact</th>
+                  <th>Service</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+              <% if (rows && rows.length) { rows.forEach(function(r){ %>
+<tr>
+                  <td><input class="form-check-input row-check" type="checkbox" value="<%= r.id %>"></td>
+                  <td><%= r.id %></td>
+                  <td><strong><%= r.name %> <%= r.lastname %></strong></td>
+                  <td>
+                    <div><%= r.phone || '-' %></div>
+                    <div class="small text-muted"><%= r.email || '-' %></div>
+                  </td>
+                  <td><%= r.services || '-' %></td>
+                  <td>
+                    <span class="badge <%= r.status==='done' ? 'text-bg-success' : (r.status==='in_progress' ? 'text-bg-warning' : 'text-bg-secondary') %>"><%= r.status || 'new' %></span>
+                  </td>
+                  <td><%= r.createdAt ? new Date(r.createdAt).toLocaleString() : '' %></td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal-<%= r.id %>">Edit</button>
+                    <form method="post" action="/api/dashboard/consultations/delete" class="d-inline">
+                      <input type="hidden" name="id" value="<%= r.id %>" />
+                      <button class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+
+                <!-- Edit Modal -->
+                <div class="modal fade" id="editModal-<%= r.id %>" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Edit Consultation #<%= r.id %></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <form method="post" action="/api/dashboard/consultations/update">
+                        <div class="modal-body">
+                          <input type="hidden" name="id" value="<%= r.id %>" />
+                          <div class="row g-3">
+                            <div class="col-md-6">
+                              <label class="form-label">Name</label>
+                              <input class="form-control" name="name" value="<%= r.name %>" />
+                            </div>
+                            <div class="col-md-6">
+                              <label class="form-label">Lastname</label>
+                              <input class="form-control" name="lastname" value="<%= r.lastname %>" />
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label">Phone</label>
+                              <input class="form-control" name="phone" value="<%= r.phone || '' %>" />
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label">Email</label>
+                              <input class="form-control" name="email" value="<%= r.email || '' %>" />
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label">Service</label>
+                              <input class="form-control" name="services" value="<%= r.services || '' %>" />
+                            </div>
+                            <div class="col-12">
+                              <label class="form-label">Comment</label>
+                              <textarea class="form-control" name="comment" rows="3"><%= r.comment || '' %></textarea>
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label">Status</label>
+                              <select class="form-select" name="status">
+                                <option <%= r.status==='new' ? 'selected' : '' %> value="new">new</option>
+                                <option <%= r.status==='in_progress' ? 'selected' : '' %> value="in_progress">in_progress</option>
+                                <option <%= r.status==='done' ? 'selected' : '' %> value="done">done</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                          <button type="submit" class="btn btn-primary">Save changes</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+              <% }) } else { %>
+                <tr><td colspan="7" class="text-center">No consultations yet.</td></tr>
+              <% } %>
+              </tbody>
+            </table>
+          </div>
+</div>
+      </div>
+
+      <!-- Toast Container -->
+      <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1100;">
+        <div id="dashToast" class="toast text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-ok="<%= ok || '' %>">
+          <div class="d-flex">
+            <div class="toast-body" id="dashToastBody">Success</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Create Modal -->
+      <div class="modal fade" id="createModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">New Consultation</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="/api/dashboard/consultations/create">
+              <div class="modal-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="name">Name</label>
+                    <input class="form-control" id="name" name="name" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="lastname">Lastname</label>
+                    <input class="form-control" id="lastname" name="lastname" required />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="phone">Phone</label>
+                    <input class="form-control" id="phone" name="phone" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" id="email" name="email" />
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="services">Service</label>
+                    <input class="form-control" id="services" name="services" placeholder="e.g. data_science" />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="comment">Comment</label>
+                    <textarea class="form-control" id="comment" name="comment" rows="4"></textarea>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="status">Status</label>
+                    <select class="form-select" id="status" name="status">
+                      <option value="new">new</option>
+                      <option value="in_progress">in_progress</option>
+                      <option value="done">done</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Create</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<%- include('../_partials/footer.html') %>
+

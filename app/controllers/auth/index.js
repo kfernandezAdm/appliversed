@@ -37,6 +37,7 @@ exports.postSignIn = (req, res) => {
     }
 
     req.session.isAuthenticated = true;
+    req.session.user.name = 'kevin';
     return res.redirect('/dashboard');
 
   } catch (error) {

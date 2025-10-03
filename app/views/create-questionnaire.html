@@ -1,0 +1,80 @@
+<%- include('_partials/dash-header') %>
+
+
+<div style="max-width: 500px; margin: 2rem auto;">
+    <h2>Create Questionnaire</h2>
+    <form id="questionnaire-form">
+        <div>
+            <label for="title">Title:</label><br>
+            <input type="text" id="title" name="title" required style="width:100%;">
+        </div>
+        <div style="margin-top: 1rem;">
+            <label for="description">Description:</label><br>
+            <textarea id="description" name="description" rows="3" style="width:100%;"></textarea>
+        </div>
+        <button type="submit" style="margin-top:1rem;">Save</button>
+        <button type="button" id="cancel-edit" style="margin-top:1rem; display:none;">Cancel</button>
+    </form>
+
+    <h3 style="margin-top:2rem;">Questionnaires</h3>
+    <ul id="questionnaire-list" style="list-style:none; padding:0;"></ul>
+</div>
+
+<script>
+    let questionnaires = [];
+    let editIndex = null;
+
+    const form = document.getElementById('questionnaire-form');
+    const list = document.getElementById('questionnaire-list');
+    const cancelBtn = document.getElementById('cancel-edit');
+
+    function renderList() {
+        list.innerHTML = '';
+        questionnaires.forEach((q, idx) => {
+            const li = document.createElement('li');
+            li.style.border = '1px solid #ccc';
+            li.style.padding = '10px';
+            li.style.marginBottom = '10px';
+            li.innerHTML = `
+                <strong>${q.title}</strong><br>
+                <small>${q.description}</small><br>
+                <button type="button" data-idx="${idx}" class="edit-btn">Edit</button>
+            `;
+            list.appendChild(li);
+        });
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.onclick = function() {
+                const idx = this.getAttribute('data-idx');
+                editIndex = idx;
+                form.title.value = questionnaires[idx].title;
+                form.description.value = questionnaires[idx].description;
+                cancelBtn.style.display = '';
+            };
+        });
+    }
+
+    form.onsubmit = function(e) {
+        e.preventDefault();
+        const title = form.title.value.trim();
+        const description = form.description.value.trim();
+        if (!title) return;
+        if (editIndex !== null) {
+            questionnaires[editIndex] = { title, description };
+            editIndex = null;
+            cancelBtn.style.display = 'none';
+        } else {
+            questionnaires.push({ title, description });
+        }
+        form.reset();
+        renderList();
+    };
+
+    cancelBtn.onclick = function() {
+        editIndex = null;
+        form.reset();
+        cancelBtn.style.display = 'none';
+    };
+
+    renderList();
+</script>
+<%- include('_partials/dash-footer') %>

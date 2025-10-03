@@ -1,21 +1,17 @@
-<div id="burger-menu" aria-label="Menu" role="button" tabindex="0">
-  <span></span>
-  <span></span>
-  <span></span>
-</div>
+<header class="site-header">
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="/">Appliversed</a>
 
-<section id="sidebar">
+      <button class="menu-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+        Menu
+      </button>
 
-      <nav class="inner" id="nav">
-          <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/consultations">Consultas</a></li>
-              <li><a href="/offers">Ofertas</a></li>
-          </ul>
-      </nav>
+      <div class="nav__links" id="siteNav">
+        <a class="nav__link" href="/">Home</a>
+        <a class="nav__link" href="/consultations">Consultation</a>
+        <a class="nav__link" href="/consultations/services">Services</a>
+      </div>
+    </nav>
   </div>
-</section>
-
-
-
-<div id="wrapper">
+</header>

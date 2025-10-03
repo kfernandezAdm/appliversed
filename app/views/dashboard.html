@@ -1,22 +1,32 @@
-<!doctype html>
-<html lang="en">
+<%- include('./_partials/dash-header.html') %>
 
-<head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="/dashboard/favicon.ico" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Web site created using create-react-app" />
-    <link rel="apple-touch-icon" href="/dashboard/logo192.png" />
-    <link rel="manifest" href="/dashboard/manifest.json" />
-    <title>React App</title>
-    <script defer="defer" src="/static/js/main.b0397246.js"></script>
-    <link href="/static/css/main.12096d15.css" rel="stylesheet">
-</head>
+<div class="container-fluid py-4 w-100">
+  <div class="row justify-content-center">
+    <%- include('./_partials/dashboard-sidebar.html') %>
+    <main class="col-8 col-lg-12 px-4 justify-content-center">
+      <h2 class="mb-4 col-12">Dashboard</h2>
+      <div class="row justify-content-center w-100">
+        <div class="col-6 col-md-6 col-xl-4">
+          <div class="card shadow-sm border-0 h-100 w-75">
+            <div class="card-body">
+              <h5 class="card-title">Consultations</h5>
+              <p class="card-text">View and manage consultation submissions.</p>
+              <a href="/api/dashboard/consultations/view" class="btn btn-primary rounded-pill">Open</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-6 col-xl-4 mx-auto">
+          <div class="card shadow-sm border-0 h-100 w-75">
+            <div class="card-body">
+              <h5 class="card-title">Services</h5>
+              <p class="card-text">Create and edit offered services.</p>
+              <a href="/api/dashboard/services/view" class="btn btn-primary rounded-pill">Open</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
 
-<body><noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <div id="modal_view"></div>
-</body>
-
-</html>
+<%- include('./_partials/dash-footer.html') %>
